@@ -5,6 +5,14 @@ RANK=${1:?rank}; RUN_ID=${2:?run id}; PROFILE=${3:?base|mtp}; GPU_UTIL=${4:?util
 [[ "$RANK" == 0 || "$RANK" == 1 ]]
 [[ "$PROFILE" == base || "$PROFILE" == mtp ]]
 [[ "$RUN_ID" =~ ^[a-zA-Z0-9_.-]+$ ]]
+# GPU sync checking is a diagnostic, not a production launch default.  In
+# `error` mode vLLM intentionally aborts MTP's rejection-sampler bookkeeping
+# when it copies sampled IDs to CPU.  Keep production MTP unset; use `warn` or
+# `error` only for an explicitly labelled diagnostic replay.
+GPU_SYNC_CHECK_MODE=${GPU_SYNC_CHECK_MODE:-}
+[[ -z "$GPU_SYNC_CHECK_MODE" || "$GPU_SYNC_CHECK_MODE" == warn || "$GPU_SYNC_CHECK_MODE" == error ]]
+SYNC_ENV=()
+[[ -n "$GPU_SYNC_CHECK_MODE" ]] && SYNC_ENV=(-e "VLLM_GPU_SYNC_CHECK=$GPU_SYNC_CHECK_MODE")
 IMAGE='ghcr.io/r0b0tlab/vllm-v0250-cu130-sm121:v0.25.0-cu130-sm121-arm64-702f4814-r2'
 MODEL='/opt/hy3/models/Hy3-NVFP4-w4a4-v3'
 NAME="hy3-v025-${RUN_ID}-r${RANK}"
@@ -35,7 +43,7 @@ exec docker run --name "$NAME" --entrypoint vllm --gpus all --network host --ipc
   -e NCCL_IB_GID_INDEX=3 -e NCCL_MIN_NCHANNELS=2 -e NCCL_MAX_NCHANNELS=2 \
   -e NCCL_DEBUG=INFO -e TORCH_NCCL_ASYNC_ERROR_HANDLING=1 \
   -e CUDA_DEVICE_MAX_CONNECTIONS=1 -e OMP_NUM_THREADS=1 \
-  -e PYTHONFAULTHANDLER=1 -e VLLM_GPU_SYNC_CHECK=error \
+  -e PYTHONFAULTHANDLER=1 "${SYNC_ENV[@]}" \
   -v "$MODEL":/models/Hy3-NVFP4-w4a4-v3:ro \
   -v /opt/hy3/.cache/flashinfer:/root/.cache/flashinfer \
   -v /dev/infiniband:/dev/infiniband "$IMAGE" "${ARGS[@]}"

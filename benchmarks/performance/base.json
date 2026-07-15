@@ -10,38 +10,6 @@
       "output_tokens_mean": 128,
       "per_request_tok_s_mean": 8.732168147388002,
       "profile": "base_o0_eager_non_mtp",
-      "runs": [
-        {
-          "aggregate_output_tok_s": 8.251235035965937,
-          "completion_tokens": 128,
-          "mean_request_tok_s": 8.25196967415007,
-          "mean_request_wall_s": 15.511448181998276,
-          "ok": 1,
-          "run": 0,
-          "total": 1,
-          "wall_s": 15.51282922399696
-        },
-        {
-          "aggregate_output_tok_s": 8.704293195413086,
-          "completion_tokens": 128,
-          "mean_request_tok_s": 8.704977244770332,
-          "mean_request_wall_s": 14.704231430001528,
-          "ok": 1,
-          "run": 1,
-          "total": 1,
-          "wall_s": 14.705386999998154
-        },
-        {
-          "aggregate_output_tok_s": 8.758715582414634,
-          "completion_tokens": 128,
-          "mean_request_tok_s": 8.75935905000567,
-          "mean_request_wall_s": 14.612941342998965,
-          "ok": 1,
-          "run": 2,
-          "total": 1,
-          "wall_s": 14.614014897000743
-        }
-      ],
       "stable_runs": 2,
       "success": true,
       "wall_s_mean": 14.659700948499449
@@ -52,38 +20,6 @@
       "output_tokens_mean": 256,
       "per_request_tok_s_mean": 8.366137729272673,
       "profile": "base_o0_eager_non_mtp",
-      "runs": [
-        {
-          "aggregate_output_tok_s": 16.761252492175473,
-          "completion_tokens": 256,
-          "mean_request_tok_s": 8.41285352035193,
-          "mean_request_wall_s": 15.215019520999704,
-          "ok": 2,
-          "run": 0,
-          "total": 2,
-          "wall_s": 15.27332161600134
-        },
-        {
-          "aggregate_output_tok_s": 16.61888680125112,
-          "completion_tokens": 256,
-          "mean_request_tok_s": 8.342112369712424,
-          "mean_request_wall_s": 15.34406115550155,
-          "ok": 2,
-          "run": 1,
-          "total": 2,
-          "wall_s": 15.4041605229977
-        },
-        {
-          "aggregate_output_tok_s": 16.71791286317419,
-          "completion_tokens": 256,
-          "mean_request_tok_s": 8.390163088832919,
-          "mean_request_wall_s": 15.256165266999233,
-          "ok": 2,
-          "run": 2,
-          "total": 2,
-          "wall_s": 15.312916277001932
-        }
-      ],
       "stable_runs": 2,
       "success": true,
       "wall_s_mean": 15.358538399999816
@@ -94,38 +30,6 @@
       "output_tokens_mean": 512,
       "per_request_tok_s_mean": 8.023864986631253,
       "profile": "base_o0_eager_non_mtp",
-      "runs": [
-        {
-          "aggregate_output_tok_s": 31.959498582361547,
-          "completion_tokens": 512,
-          "mean_request_tok_s": 8.005493571628834,
-          "mean_request_wall_s": 15.98917127175082,
-          "ok": 4,
-          "run": 0,
-          "total": 4,
-          "wall_s": 16.020276372000808
-        },
-        {
-          "aggregate_output_tok_s": 31.91689063699854,
-          "completion_tokens": 512,
-          "mean_request_tok_s": 7.9942734304988115,
-          "mean_request_wall_s": 16.01160984525177,
-          "ok": 4,
-          "run": 1,
-          "total": 4,
-          "wall_s": 16.04166288700071
-        },
-        {
-          "aggregate_output_tok_s": 32.15275385312057,
-          "completion_tokens": 512,
-          "mean_request_tok_s": 8.053456542763694,
-          "mean_request_wall_s": 15.893948786250803,
-          "ok": 4,
-          "run": 2,
-          "total": 4,
-          "wall_s": 15.923985931000061
-        }
-      ],
       "stable_runs": 2,
       "success": true,
       "wall_s_mean": 15.982824409000386
@@ -136,38 +40,6 @@
       "output_tokens_mean": 1024,
       "per_request_tok_s_mean": 6.374008814138525,
       "profile": "base_o0_eager_non_mtp",
-      "runs": [
-        {
-          "aggregate_output_tok_s": 50.06374755090254,
-          "completion_tokens": 1024,
-          "mean_request_tok_s": 6.265100667607142,
-          "mean_request_wall_s": 20.430769641874576,
-          "ok": 8,
-          "run": 0,
-          "total": 8,
-          "wall_s": 20.45392225100295
-        },
-        {
-          "aggregate_output_tok_s": 50.8501377978625,
-          "completion_tokens": 1024,
-          "mean_request_tok_s": 6.362651142322645,
-          "mean_request_wall_s": 20.117497923249175,
-          "ok": 8,
-          "run": 1,
-          "total": 8,
-          "wall_s": 20.137605212999915
-        },
-        {
-          "aggregate_output_tok_s": 51.0312350846981,
-          "completion_tokens": 1024,
-          "mean_request_tok_s": 6.385366485954407,
-          "mean_request_wall_s": 20.045942102000026,
-          "ok": 8,
-          "run": 2,
-          "total": 8,
-          "wall_s": 20.066141810999397
-        }
-      ],
       "stable_runs": 2,
       "success": true,
       "wall_s_mean": 20.101873511999656

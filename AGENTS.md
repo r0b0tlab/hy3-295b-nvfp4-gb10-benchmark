@@ -8,7 +8,8 @@ This repository contains model-specific, evidence-backed reproduction and benchm
 
 - Machine-readable files under `benchmarks/` and `runtime/` are authoritative.
 - `README.md` and `docs/index.html` must be regenerated from those files; never edit metrics manually.
-- Keep quality, base performance, and MTP evidence separate.
+- Keep quality, base concurrency, MTP-1, and base-AR context evidence separate.
+- Publish curated summaries only; never include raw logs, telemetry streams, or per-item/request dumps.
 - NVFP4 describes model weights; the validated KV cache is FP8.
 
 ## Release gates

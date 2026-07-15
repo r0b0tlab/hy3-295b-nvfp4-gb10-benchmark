@@ -75,7 +75,15 @@ Highest safe staged base-profile concurrency: **c8**.
 | c4 | 32.03 | 8.02 | 15.98 | 512 |
 | c8 | 50.94 | 6.37 | 20.10 | 1024 |
 
-Separate MTP profile: MTP reached a fail-closed safety boundary; preserved partial evidence is published without a performance claim.
+### MTP-1 · separate profile
+
+MTP-1 passed at utilization 0.735; measured acceptance 52.97%; c1 mean 11.04 output tok/s under profile `mtp1_o0_eager_sync`. Forced 128/512/1024-token decoding passed 3/3 at each length, representative stability passed 100/100, and llama-benchy 0.4.0 completed.
+
+The c1 label is `mtp1_o0_eager_sync`; it must not be presented as the base profile. MTP-1 drafted 23610 tokens and accepted 12506 (52.97%).
+
+### Practical 48K base-AR context · separate profile
+
+The base-AR O0/eager/synchronous context profile passed a 49,152-token configured window with 49,968 measured KV-token capacity and 3,904 MiB FP8 KV. Exact near-window retrieval passed for needles near the beginning, middle, and end at up to 48,896 prompt tokens. This is a practical tested boundary, not an architectural maximum claim, and it is not an MTP result.
 
 ## Reproduction and verification
 
@@ -84,11 +92,13 @@ Clone [https://github.com/r0b0tlab/hy3-295b-nvfp4-gb10-benchmark](https://github
 ## Notes and limitations
 
 - Quality uses only the base O0/eager/max-seqs-1 non-MTP profile.
-- Base concurrency and MTP are separately launched profiles and must not be merged into one claim.
+- Base concurrency, MTP-1, and base-AR context are separately launched profiles and must not be merged into one claim.
+- The 49,152-token context result is a practical base-AR boundary; no larger context is claimed.
 - NVFP4 describes model weights; the validated KV cache is FP8.
 - Results are specific to the documented dual-GB10 hardware, runtime image, prompts, datasets, and decoding contracts.
 - The benchmark suite does not establish universal model quality, safety, or optimality.
-- MTP performance is claimed only when preserved speculative counters prove positive drafted and accepted tokens; otherwise the card reports the fail-closed boundary without a performance claim.
+- MTP performance is claimed only because preserved speculative counters prove positive drafted and accepted tokens.
+- Published evidence contains curated summaries, not raw private logs, telemetry streams, or per-item responses.
 
 ## License
 

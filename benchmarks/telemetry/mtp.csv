@@ -1,3 +1,0 @@
-timestamp,rank,mem_available_kb,host_swap_used_kb,container_swap_bytes,gpu_util_pct,temp_c,power_w
-2026-07-15T05:45:09Z,rank0,22773580,135032,0,96, 49, 16.30
-2026-07-15T05:45:09Z,rank1,22200136,287936,0,0, 49, 20.53

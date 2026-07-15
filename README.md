@@ -28,7 +28,7 @@ Audited Hy3 W4A4 v3 reproducibility and benchmark evidence for native vLLM on tw
 | ifeval | 541 | 91.13% |
 | humaneval | 164 | 84.15% |
 
-IFEval reports official strict/loose instruction-following metrics in `benchmarks/quality/summary.json`. HumanEval is sandbox-executed pass@1.
+These quality results are preserved unchanged from the prior publication run. IFEval reports official strict/loose instruction-following metrics in `benchmarks/quality/summary.json`. HumanEval is sandbox-executed pass@1.
 
 ## Base-profile concurrency
 
@@ -41,18 +41,22 @@ Highest safe passing concurrency: **c8**.
 | c4 | 32.03 | 8.02 | 15.98 | 512 |
 | c8 | 50.94 | 6.37 | 20.10 | 1024 |
 
-## Separate MTP profile
+## Separate MTP-1 profile
 
-MTP reached a fail-closed safety boundary; preserved partial evidence is published without a performance claim.
+MTP-1 passed at utilization 0.735; measured acceptance 52.97%; c1 mean 11.04 output tok/s under profile `mtp1_o0_eager_sync`. Forced 128/512/1024-token decoding passed 3/3 at each length, representative stability passed 100/100, and llama-benchy 0.4.0 completed.
+
+## Separate practical base-AR context profile
+
+A base-AR O0/eager/synchronous profile passed a **49,152-token configured window** with **49,968 measured KV-token capacity** and **3,904 MiB FP8 KV**. Near-window retrieval passed with needles near the beginning, middle, and end at up to 48,896 prompt tokens. This is a practical tested boundary, not a claim of architectural maximum context, and it is not the MTP profile.
 
 ## Reproduce
 
-See `scripts/`, `runtime/runtime.json`, Prometheus snapshots, structured aggregates, and `MANIFEST.sha256`. The launch scripts use one fail-closed two-rank owner, explicit FP8 KV, zero container swap, and a 16 GiB per-node `MemAvailable` floor.
+See `scripts/`, `runtime/runtime.json`, curated structured summaries, and `MANIFEST.sha256`. The launch scripts use one fail-closed two-rank owner, explicit FP8 KV, zero container swap, and a 16 GiB per-node `MemAvailable` floor.
 
 ## Attribution
 
-Hy3 is from Tencent. Quantization/runtime work builds on NVIDIA ModelOpt, NVIDIA CUDA/GB10, FlashInfer, and vLLM. Review upstream licenses and the base model license before use. This repository contains benchmark/reproducibility assets, not model weights.
+Hy3 is from Tencent. Quantization/runtime work builds on NVIDIA ModelOpt, NVIDIA CUDA/GB10, FlashInfer, and vLLM; evaluation uses Hugging Face Datasets, lm-eval, and llama-benchy. Review upstream licenses and the base model license before use. This repository contains benchmark/reproducibility assets, not model weights.
 
 ## Appendix: methodology and claim boundaries
 
-Quality was collected only under the base O0/eager/max-seqs-1 non-MTP profile. Performance profiles were relaunched separately. Concurrency advanced in stages only while measured KV capacity and memory/swap/rank gates remained green. MTP acceptance is claimed only when cumulative speculative counters show accepted and drafted tokens above zero. Raw model weights remain in the existing Hugging Face repository and are not duplicated here.
+Quality, base concurrency, MTP-1, and practical base-AR context are distinct evidence profiles. NVFP4 describes model weights; all validated KV-cache profiles use FP8. MTP acceptance is claimed only because cumulative counters prove positive drafted and accepted tokens. Public evidence is curated summary data only: no raw private logs, telemetry streams, or per-item response dumps. Raw model weights remain in the existing Hugging Face repository and are not duplicated here.

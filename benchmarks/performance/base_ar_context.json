@@ -1,0 +1,73 @@
+{
+  "c1_decode_canary": {
+    "aggregate_output_tok_s_mean": 8.757523820910173,
+    "concurrency": 1,
+    "output_tokens_mean": 128,
+    "per_request_tok_s_mean": 8.758409113921925,
+    "profile": "base_o0_eager_non_mtp",
+    "stable_runs": 1,
+    "success": true,
+    "wall_s_mean": 14.616003634997469
+  },
+  "configured_window": 49152,
+  "kv_cache": "3904M",
+  "max_model_len": 49152,
+  "max_output_tokens": 128,
+  "measured_kv_token_capacity": 49968,
+  "profile": "base_ar_o0_eager_sync",
+  "retrieval": [
+    {
+      "completion_tokens": 10,
+      "passed": true,
+      "position": "begin",
+      "tokenized_prompt_tokens": 48896
+    },
+    {
+      "completion_tokens": 11,
+      "passed": true,
+      "position": "middle",
+      "tokenized_prompt_tokens": 48883
+    },
+    {
+      "completion_tokens": 10,
+      "passed": true,
+      "position": "end",
+      "tokenized_prompt_tokens": 48882
+    }
+  ],
+  "runtime_markers": {
+    "architecture_HYV3ForCausalLM": true,
+    "attention_FLASHINFER": true,
+    "forbidden_markers_present": false,
+    "image": "ghcr.io/r0b0tlab/vllm-v0250-cu130-sm121:v0.25.0-cu130-sm121-arm64-702f4814-r2",
+    "kv_cache_fp8": true,
+    "model_index_sha256": "738e3ad2c8d16372e3d681d5793c78676fd256d7a4b43d9ca560f268d26adb26",
+    "mtp_architecture_HYV3MTPModel": false,
+    "nvfp4_moe_FLASHINFER_CUTLASS": true,
+    "o0_autotune_disabled": true,
+    "quantization_modelopt_mixed": true
+  },
+  "status": "pass",
+  "target_prompt_tokens": 48896,
+  "telemetry": {
+    "available": true,
+    "host_swap_growth_gib": {
+      "rank0": 0.0,
+      "rank1": 0.00018310546875
+    },
+    "max_container_swap_bytes": 0,
+    "mean_power_w_per_rank": {
+      "rank0": 71.73666666666668,
+      "rank1": 67.47833333333332
+    },
+    "min_mem_available_gib": {
+      "rank0": 21.78238296508789,
+      "rank1": 20.948577880859375
+    },
+    "peak_temp_c": {
+      "rank0": 78.0,
+      "rank1": 82.0
+    },
+    "samples": 24
+  }
+}
