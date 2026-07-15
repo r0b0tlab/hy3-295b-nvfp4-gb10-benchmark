@@ -1,0 +1,125 @@
+{
+  "arc_challenge": {
+    "accuracy": 0.96160409556314,
+    "correct": 1127,
+    "extraction_failures": 10,
+    "n": 1172,
+    "task": "arc_challenge",
+    "total_completion_tokens": 76234
+  },
+  "gsm8k": {
+    "accuracy": 0.959059893858984,
+    "correct": 1265,
+    "extraction_failures": 0,
+    "n": 1319,
+    "task": "gsm8k",
+    "total_completion_tokens": 220864
+  },
+  "humaneval": {
+    "n": 164,
+    "pass_at_1": 0.8414634146341463,
+    "passed": 138,
+    "sandbox_infrastructure_ok": true,
+    "task": "humaneval",
+    "total_completion_tokens": 11393
+  },
+  "ifeval": {
+    "inst_level_loose_acc": 0.9592326139088729,
+    "inst_level_strict_acc": 0.9412470023980816,
+    "metric_version": "lm_eval_ifeval_4.0",
+    "n": 541,
+    "prompt_level_loose_acc": 0.9390018484288355,
+    "prompt_level_strict_acc": 0.911275415896488,
+    "task": "ifeval",
+    "total_completion_tokens": 131172,
+    "total_instructions": 834
+  },
+  "mmlu_abstract_algebra": {
+    "accuracy": 0.74,
+    "correct": 74,
+    "extraction_failures": 22,
+    "n": 100,
+    "task": "mmlu_abstract_algebra",
+    "total_completion_tokens": 13322
+  },
+  "mmlu_business_ethics": {
+    "accuracy": 0.82,
+    "correct": 82,
+    "extraction_failures": 0,
+    "n": 100,
+    "task": "mmlu_business_ethics",
+    "total_completion_tokens": 8177
+  },
+  "mmlu_clinical_knowledge": {
+    "accuracy": 0.9283018867924528,
+    "correct": 246,
+    "extraction_failures": 2,
+    "n": 265,
+    "task": "mmlu_clinical_knowledge",
+    "total_completion_tokens": 21075
+  },
+  "mmlu_college_biology": {
+    "accuracy": 0.9861111111111112,
+    "correct": 142,
+    "extraction_failures": 0,
+    "n": 144,
+    "task": "mmlu_college_biology",
+    "total_completion_tokens": 11835
+  },
+  "mmlu_computer_security": {
+    "accuracy": 0.88,
+    "correct": 88,
+    "extraction_failures": 0,
+    "n": 100,
+    "task": "mmlu_computer_security",
+    "total_completion_tokens": 7798
+  },
+  "mmlu_conceptual_physics": {
+    "accuracy": 0.948936170212766,
+    "correct": 223,
+    "extraction_failures": 1,
+    "n": 235,
+    "task": "mmlu_conceptual_physics",
+    "total_completion_tokens": 15502
+  },
+  "mmlu_high_school_world_history": {
+    "accuracy": 0.9324894514767933,
+    "correct": 221,
+    "extraction_failures": 2,
+    "n": 237,
+    "task": "mmlu_high_school_world_history",
+    "total_completion_tokens": 24969
+  },
+  "mmlu_international_law": {
+    "accuracy": 0.9256198347107438,
+    "correct": 112,
+    "extraction_failures": 0,
+    "n": 121,
+    "task": "mmlu_international_law",
+    "total_completion_tokens": 10598
+  },
+  "piqa": {
+    "accuracy": 0.9461371055495104,
+    "correct": 1739,
+    "extraction_failures": 4,
+    "n": 1838,
+    "task": "piqa",
+    "total_completion_tokens": 106741
+  },
+  "truthfulqa_mc1": {
+    "accuracy": 0.8225214198286414,
+    "correct": 672,
+    "extraction_failures": 10,
+    "n": 817,
+    "task": "truthfulqa_mc1",
+    "total_completion_tokens": 58049
+  },
+  "winogrande": {
+    "accuracy": 0.8389897395422258,
+    "correct": 1063,
+    "extraction_failures": 19,
+    "n": 1267,
+    "task": "winogrande",
+    "total_completion_tokens": 79201
+  }
+}

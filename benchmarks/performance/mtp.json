@@ -1,0 +1,58 @@
+{
+  "acceptance": null,
+  "capacity": {
+    "max_model_len": 2048,
+    "measured_kv_token_capacity": 12944
+  },
+  "forced_decode": {},
+  "llama_benchy_available": false,
+  "profile": {
+    "gpu_utilization": 0.735,
+    "host_swap_baseline_kb": {
+      "rank0": 135140,
+      "rank1": 287992
+    },
+    "kv_cache": "1024M",
+    "max_num_seqs": 1,
+    "profile": "mtp",
+    "run_id": "r16-mtp1-u0735-kv1024",
+    "speculative_tokens": 1
+  },
+  "prometheus": {
+    "available": false
+  },
+  "runtime_markers": {
+    "architecture_HYV3ForCausalLM": true,
+    "attention_FLASHINFER": true,
+    "forbidden_markers_present": false,
+    "image": "ghcr.io/r0b0tlab/vllm-v0250-cu130-sm121:v0.25.0-cu130-sm121-arm64-702f4814-r2",
+    "kv_cache_fp8": true,
+    "model_index_sha256": "738e3ad2c8d16372e3d681d5793c78676fd256d7a4b43d9ca560f268d26adb26",
+    "mtp_architecture_HYV3MTPModel": true,
+    "nvfp4_moe_FLASHINFER_CUTLASS": true,
+    "o0_autotune_disabled": true,
+    "quantization_modelopt_mixed": true
+  },
+  "status": "safe_boundary_failure",
+  "telemetry": {
+    "available": true,
+    "host_swap_growth_gib": {
+      "rank0": 0.0,
+      "rank1": 0.0
+    },
+    "max_container_swap_bytes": 0,
+    "mean_power_w_per_rank": {
+      "rank0": 16.3,
+      "rank1": 20.53
+    },
+    "min_mem_available_gib": {
+      "rank0": 21.718578338623047,
+      "rank1": 21.17169952392578
+    },
+    "peak_temp_c": {
+      "rank0": 49.0,
+      "rank1": 49.0
+    },
+    "samples": 2
+  }
+}
